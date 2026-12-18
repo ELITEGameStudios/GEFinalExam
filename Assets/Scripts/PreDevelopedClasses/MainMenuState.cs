@@ -1,5 +1,6 @@
 using UnityEngine;
 
+[System.Serializable]
 public class MainMenuState : State
 {
 
@@ -8,7 +9,7 @@ public class MainMenuState : State
         
     }
 
-    public override void Begin()
+    public override void Begin(State previousState)
     {
         
     }

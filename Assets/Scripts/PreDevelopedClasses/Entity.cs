@@ -3,7 +3,6 @@ using UnityEngine;
 public abstract class Entity : IPoolable
 {
     protected int health, maxHealth;
-    protected bool alive;
 
     public delegate void EventDelegate();
     public event EventDelegate DeathEvent, SpawnEvent;
@@ -59,5 +58,8 @@ public abstract class Entity : IPoolable
     }
     public int GetMaxHealth(){
         return maxHealth;
+    }
+    public bool IsAlive(){
+        return health > 0 && isPoolActive;
     }
 }

@@ -16,12 +16,12 @@ public abstract class State
         return this;
     }
 
-    public void InternalBegin(){
+    public void InternalBegin(State previousState){
         active = true;
-        Begin();
+        Begin(previousState);
     }
 
-    public abstract void Begin(); 
+    public abstract void Begin(State previousState); 
     public abstract void Periodic(); 
     public abstract bool EndCondition(); 
     public abstract void End(); 

@@ -1,12 +1,13 @@
 using UnityEngine;
 
-public class GameManager : Singleton
+public class GameManager : Singleton<GameManager>
 {
     
     [SerializeField] private StateMachine gameStateMachine;
-    [SerializeField] private State mainMenu;
-    [SerializeField] private State inGame;
+    [SerializeField] private MainMenuState mainMenu;
+    [SerializeField] private GameState inGame;
     [SerializeField] private State deathScreen;
+    [SerializeField] private PausedState pauseScreen;
 
     public delegate void GameOverDelegate(bool win);
     public delegate void StartGameDelegate();
@@ -23,4 +24,10 @@ public class GameManager : Singleton
     {
         gameStateMachine.Periodic();
     }
+
+    public Player GetPlayer()
+    {
+        return inGame.player;
+    }
+    
 }

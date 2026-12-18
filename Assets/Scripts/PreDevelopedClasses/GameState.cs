@@ -1,10 +1,20 @@
 using UnityEngine;
 
+[System.Serializable]
 public class GameState : State
 {
-    Player player;
+    public Player player;
+    public PlayerFactory playerFactory;
 
-    public override void Begin()
+    public override void Begin(State previousState)
+    {
+        if(previousState is not PausedState)
+        {
+            player = playerFactory.CreateObject(); 
+        }
+    }
+
+    public override void Periodic()
     {
         
     }
@@ -13,15 +23,10 @@ public class GameState : State
     {
         
     }
-    
-    public override void Periodic()
-    {
-        
-    }
 
     public override bool EndCondition()
     {
-        return player.health <= 0;
+        return !player.IsAlive();
     }
 
 }

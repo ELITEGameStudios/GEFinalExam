@@ -1,17 +1,20 @@
 using UnityEngine;
 
-public class Singleton : MonoBehaviour
+public class Singleton<T> : MonoBehaviour where T : MonoBehaviour
 {
-    public static Singleton Instance {get; private set;}
-
-    void Awake()
+    private static T _instance;
+    public static T Instance 
     {
-        Initialize();
+        get
+        {    
+            _instance ??= FindFirstObjectByType<T>();
+            if (_instance == null)
+            {
+                GameObject singleton = new GameObject{ name = typeof(T).Name };
+                _instance = singleton.AddComponent<T>();
+            }
+            return Instance;
+            
+        }
     }
-
-    protected virtual void Initialize()
-    {
-        if(Instance == null) Instance = this;
-        else if (Instance != this) Destroy(this);
-    }     
 }

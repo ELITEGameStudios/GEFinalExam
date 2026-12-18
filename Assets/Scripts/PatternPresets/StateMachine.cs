@@ -22,9 +22,12 @@ public class StateMachine
 
     public void TransitionState(State newState)
     {
+
         currentState?.End();
+        State previousState = currentState;
         newState ??= defaultState;
+        
         currentState = newState;
-        currentState.InternalBegin();
+        currentState.InternalBegin(previousState);
     }
 }
