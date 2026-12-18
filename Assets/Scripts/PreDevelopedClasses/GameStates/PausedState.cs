@@ -34,6 +34,7 @@ public class PausedState : State
 
         Time.timeScale = 1;
         pauseUI.SetActive(false);
+        active = false;
     }
 
 }

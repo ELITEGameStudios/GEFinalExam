@@ -17,6 +17,7 @@ public class MainMenuState : State
         stateUI.SetActive(false);
         InputManager.Instance.startGame -= OnDoStartGame;
         Debug.Log("MenuEnded");
+        active = false;
     }
 
     void OnDoStartGame()

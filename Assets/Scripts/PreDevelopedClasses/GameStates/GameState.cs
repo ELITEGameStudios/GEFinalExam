@@ -21,7 +21,7 @@ public class GameState : State
 
     public override void End()
     {
-        
+        active = false;
     }
 
     public override bool EndCondition()

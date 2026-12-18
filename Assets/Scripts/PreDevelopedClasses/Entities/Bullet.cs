@@ -9,7 +9,7 @@ public class Bullet : Entity
     public bool isFriendly;
     
     public int cooldown, damage;
-    protected override void OnSpawn()
+    public void Propell()
     {
         stateMachine = new();
         bulletBehaviour = new BasicBulletState(this);
@@ -38,5 +38,9 @@ public class Bullet : Entity
         }
 
         (stateMachine.currentState as BulletState).AddContact();
+    }
+
+    protected override void OnSpawn()
+    {
     }
 }

@@ -13,6 +13,7 @@ public class DeadState : State
     public override void End()
     {
         stateUI.SetActive(false);
+        active = false;
     }
 
     public override bool EndCondition()

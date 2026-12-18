@@ -9,6 +9,7 @@ public class PlayerFactory : IFactory<Player>
     {
         Player player = Player.Instantiate(playerPrefab, spawnTransform);
         player.speed = 5;
+        player.Activate();
         CameraManager.Instance.SetTarget(player.transform);
         return player;
     }

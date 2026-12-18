@@ -53,7 +53,7 @@ public class ObjectPool : MonoBehaviour
 
         pool.Remove(poolable);
         pool.Add(poolable);
-        poolable.Activate();
+        poolable.Deactivate();
 
         return poolable;
     }

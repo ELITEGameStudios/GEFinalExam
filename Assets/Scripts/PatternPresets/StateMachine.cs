@@ -5,6 +5,7 @@ using UnityEngine;
 public class StateMachine
 {
     public State currentState, defaultState;
+    bool initialized;
 
     public void Initialize(State defaultState)
     {
@@ -14,6 +15,7 @@ public class StateMachine
 
     public void Periodic()
     {
+        if(!initialized) return;
         currentState.Periodic();
         if (currentState.EndCondition())
         {

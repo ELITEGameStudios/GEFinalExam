@@ -43,7 +43,9 @@ public class Player : Entity
     }
     public void Shoot()
     {
+        Debug.Log("Shooting!");
         var bullet = GameManager.Instance.bulletPool.GetFromPool() as Bullet;
+        bullet.Propell();
         cooldownTimer = bullet.cooldown;
     }
 }
