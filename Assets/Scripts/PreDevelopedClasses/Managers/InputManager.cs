@@ -71,11 +71,8 @@ public class InputManager : Singleton<InputManager>
         catch{Debug.Log("Nothing subscribed");}
     }
 
-    public Vector2 MoveInput()
+    public float MoveInput()
     {
-        return new Vector2(
-            Input.GetAxis("Horizontal"),
-            Input.GetAxis("Vertical")
-        );
+        return Input.GetAxis("Horizontal");
     }
 }

@@ -10,6 +10,7 @@ public class CameraManager : Singleton<CameraManager>
     [SerializeField] float trackKP, zoomKP;
 
     [SerializeField] float ZOffset, baseZoom, distanceAddedZoom;
+    [SerializeField] bool tracks;
 
     void Start()
     {
@@ -29,7 +30,7 @@ public class CameraManager : Singleton<CameraManager>
 
     public void TargetTrack()
     {
-        if(target != null)
+        if(target != null && tracks)
         {
             cameraTf.position = Vector2.Lerp(cameraTf.position, target.position, trackKP);
             cameraTf.position += new Vector3(0, 0, ZOffset);

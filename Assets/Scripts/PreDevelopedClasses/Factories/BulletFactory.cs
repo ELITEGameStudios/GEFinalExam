@@ -1,13 +1,13 @@
 using UnityEngine;
 
-public class BulletFactory : IFactory<Bullet>
+public class BulletFactory : IFactory<IPoolable>
 {
-    public Bullet bulletType;
+    public IPoolable bulletType;
     public Vector3 position;
 
-    public override Bullet CreateObject()
+    public override IPoolable CreateObject()
     {
-        var newObj = Bullet.Instantiate(bulletType, position, transform.rotation);
+        var newObj = IPoolable.Instantiate(bulletType, position, transform.rotation);
         return newObj;
     }
 }

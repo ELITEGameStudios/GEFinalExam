@@ -27,6 +27,7 @@ public class ObjectPool : MonoBehaviour
         for (int i = 0; i < poolSize; i++)
         {
             pool.Add(factory.CreateObject());
+            pool[i].Deactivate();
         }
 
         initialized = true;

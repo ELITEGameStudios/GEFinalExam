@@ -11,7 +11,8 @@ public class Bullet : Entity
     public int cooldown, damage;
     protected override void OnSpawn()
     {
-
+        stateMachine = new();
+        bulletBehaviour = new BasicBulletState(this);
         stateMachine.Initialize(bulletBehaviour);
     }
 

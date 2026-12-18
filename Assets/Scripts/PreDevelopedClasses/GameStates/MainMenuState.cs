@@ -5,10 +5,6 @@ public class MainMenuState : State
 {
     [SerializeField] GameObject stateUI;
 
-    public MainMenuState() : base()
-    {
-        
-    }
 
     public override void Begin(State previousState)
     {
@@ -20,6 +16,7 @@ public class MainMenuState : State
     {
         stateUI.SetActive(false);
         InputManager.Instance.startGame -= OnDoStartGame;
+        Debug.Log("MenuEnded");
     }
 
     void OnDoStartGame()
