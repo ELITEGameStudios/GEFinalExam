@@ -3,43 +3,76 @@ using UnityEngine;
 
 public class ObjectPool : MonoBehaviour
 {
-    public int poolSize {get; private set;}
-    public IFactory<IPoolable> factory;
-    public IPoolable[] pool;
-    public List<IPoolable> poolQueue;
+    [SerializeField] private int poolSize;
+    [SerializeField] bool createPoolOnAwake;
     public bool initialized {get; private set;}
 
-    public virtual void InitializePool(int size)
-    {
-        poolSize = size;
+    [SerializeField] private IFactory<IPoolable> factory;
+    [SerializeField] private List<IPoolable> pool;
 
-        poolQueue = new();
+    void Awake()
+    {
+        if(createPoolOnAwake) InitializePool(poolSize);
+    }
+
+    public virtual void InitializePool(int size, bool reset = false)
+    {
+        if(reset) EndPool(true);
+
+        poolSize = size;
+        if(poolSize < 1) poolSize = 1;
+
+        pool = new();
 
         for (int i = 0; i < poolSize; i++)
         {
-            poolQueue.Add(factory.CreateObject());
+            pool.Add(factory.CreateObject());
         }
 
         initialized = true;
     }
 
+    public void ResetPool(int size = -1)
+    {
+        InitializePool(size == -1 ? poolSize : size, true);
+    }
+
     public virtual IPoolable GetFromPool()
     {
-        IPoolable poolable = poolQueue[0];
+        IPoolable poolable = pool[0];
 
         for (int i = 0; i < poolSize; i++)
         {
-            if (!poolQueue[i].IsCurrentlyActive())
+            if (!pool[i].IsCurrentlyActive())
             {
-                poolable = poolQueue[i];
+                poolable = pool[i];
                 break;
             }
         }
 
-        poolQueue.Remove(poolable);
-        poolQueue.Add(poolable);
+        pool.Remove(poolable);
+        pool.Add(poolable);
         poolable.Activate();
 
         return poolable;
     }
+
+    public void EndPool(bool clearObjects = false)
+    {
+        if(!initialized) return;
+
+        if (clearObjects)
+        {
+            for (int i = poolSize-1; i >= 0; i--)
+            {
+                pool[i].Dispose();
+            }
+        }
+        
+        pool.Clear();
+        initialized = false;
+    }
+
+    public int GetPoolSize(){return poolSize;}
+    public List<IPoolable> GetPool(){return pool;}
 }
