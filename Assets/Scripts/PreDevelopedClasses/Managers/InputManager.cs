@@ -2,9 +2,9 @@ using UnityEngine;
 
 public class InputManager : Singleton<InputManager>
 {
-    [SerializeField] private KeyCode[] pauseKeys, action1Keys, action2Keys, startGameKeys;
+    [SerializeField] private KeyCode[] pauseKeys, action1Keys, quitKeys, startGameKeys;
     public delegate void ImpulseEventDelegate();
-    public event ImpulseEventDelegate pause, startGame, action1, action2;
+    public event ImpulseEventDelegate pause, startGame, shootAction, quit;
 
     void Update()
     {
@@ -28,15 +28,15 @@ public class InputManager : Singleton<InputManager>
         {
             if( Input.GetKeyDown(key) ) 
             {
-                DoAction1Input();
+                DoShootAction();
                 break;
             }
         }
-        foreach (KeyCode key in action2Keys)
+        foreach (KeyCode key in quitKeys)
         {
             if( Input.GetKeyDown(key) ) 
             {
-                DoAction2Input();
+                DoQuitInput();
                 break;
             }
         }
@@ -44,19 +44,31 @@ public class InputManager : Singleton<InputManager>
 
     public void DoPauseInput()
     {
-        pause.Invoke();
+        try{
+            pause.Invoke();
+        }
+        catch{Debug.Log("Nothing subscribed");}
     }
     public void DoStartGame()
     {
-        startGame.Invoke();
+        try{
+            startGame.Invoke();
+        }
+        catch{Debug.Log("Nothing subscribed");}
     }
-    public void DoAction1Input()
+    public void DoShootAction()
     {
-        action1.Invoke();
+        try{
+            shootAction.Invoke();
+        }
+        catch{Debug.Log("Nothing subscribed");}
     }
-    public void DoAction2Input()
+    public void DoQuitInput()
     {
-        action2.Invoke();
+        try{
+            quit.Invoke();
+        }
+        catch{Debug.Log("Nothing subscribed");}
     }
 
     public Vector2 MoveInput()

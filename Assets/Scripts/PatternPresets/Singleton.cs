@@ -13,7 +13,7 @@ public class Singleton<T> : MonoBehaviour where T : MonoBehaviour
                 GameObject singleton = new GameObject{ name = typeof(T).Name };
                 _instance = singleton.AddComponent<T>();
             }
-            return Instance;
+            return _instance;
             
         }
     }

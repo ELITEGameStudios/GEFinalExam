@@ -8,7 +8,7 @@ public class Bullet : Entity
 
     public bool isFriendly;
     
-    public int intensity, damage;
+    public int cooldown, damage;
     protected override void OnSpawn()
     {
 

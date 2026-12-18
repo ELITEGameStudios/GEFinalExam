@@ -4,6 +4,7 @@ public class Player : Entity
 {
     [SerializeField] private float maxXcoord = 5;
     [SerializeField] private Rigidbody2D rb;
+    [SerializeField] private BulletFactory bulletFactory;
     [SerializeField] private float cooldownTimer;
     private bool CanShoot {get {return cooldownTimer <= 0;}}
 
@@ -24,11 +25,13 @@ public class Player : Entity
         transform.position += Vector3.right * maxXcoord * Time.fixedDeltaTime;
     }
 
+    void OnShootInput()
+    {
+        if(CanShoot){}
+    }
     public void Shoot()
     {
-        void OnShootInput()
-        {
-            if(CanShoot){}
-        }
+        var bullet = bulletFactory.CreateObject();
+        cooldownTimer = bullet.cooldown;
     }
 }

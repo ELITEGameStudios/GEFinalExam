@@ -4,6 +4,7 @@ using UnityEngine;
 public class PausedState : State
 {
     [SerializeField] GameObject pauseUI;
+    public MainMenuState menuState;
     public override void Begin(State previousState)
     {
         Time.timeScale = 0;
@@ -11,6 +12,7 @@ public class PausedState : State
 
         InputManager.Instance.pause += OnUnpauseInput;
         InputManager.Instance.startGame += OnUnpauseInput;
+        InputManager.Instance.quit += OnQuitInput;
     }
 
     public override void Periodic()
@@ -18,7 +20,8 @@ public class PausedState : State
         
     }
 
-    void OnUnpauseInput() { End(); }
+    void OnUnpauseInput() { GameManager.Instance.StartGame(); }
+    void OnQuitInput() { GameManager.Instance.CleanupGame(); }
 
     public override bool EndCondition()
     {
