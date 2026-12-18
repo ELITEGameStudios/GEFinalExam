@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class InputManager : MonoBehaviour
+public class InputManager : Singleton<InputManager>
 {
     [SerializeField] private KeyCode[] pauseKeys, action1Keys, action2Keys, startGameKeys;
     public delegate void ImpulseEventDelegate();

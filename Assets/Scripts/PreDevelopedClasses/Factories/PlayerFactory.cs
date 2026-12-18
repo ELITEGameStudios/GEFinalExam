@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class PlayerFactory : IFactory<Player>
+public class PlayerFactory : MonoBehaviour, IFactory<Player>
 {
     public Transform spawnTransform;
     public Player playerPrefab;

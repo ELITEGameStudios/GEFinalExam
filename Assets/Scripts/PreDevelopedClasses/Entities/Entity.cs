@@ -62,4 +62,23 @@ public abstract class Entity : IPoolable
     public bool IsAlive(){
         return health > 0 && isPoolActive;
     }
+
+    protected virtual void OnCollisionWithEntity(Entity otherEntity, bool triggerCollision) {}
+
+    void OnTriggerEnter2D(Collider2D col)
+    {
+        var otherEntity = col.gameObject.GetComponent<Entity>();
+        if (otherEntity != null)
+        {
+            OnCollisionWithEntity(otherEntity, true);
+        }
+    }
+    void OnCollisionEnter2D(Collision2D col)
+    {
+        var otherEntity = col.gameObject.GetComponent<Entity>();
+        if (otherEntity != null)
+        {
+            OnCollisionWithEntity(otherEntity, false);
+        }
+    }
 }
