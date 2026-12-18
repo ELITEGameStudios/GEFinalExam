@@ -1,10 +1,10 @@
 using UnityEngine;
 
-public class PlayerFactory : MonoBehaviour, IFactory<Player>
+public class PlayerFactory : IFactory<Player>
 {
     public Transform spawnTransform;
     public Player playerPrefab;
-    public Player CreateObject()
+    public override Player CreateObject()
     {
         Player player = Player.Instantiate(playerPrefab, spawnTransform);
         CameraManager.Instance.SetTarget(player.transform);

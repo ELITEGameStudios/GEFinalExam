@@ -8,11 +8,9 @@ public class PausedState : State
     {
         Time.timeScale = 0;
         pauseUI.SetActive(true);
-    }
 
-    public override bool EndCondition()
-    {
-        return Input.GetKeyDown(KeyCode.Escape);
+        InputManager.Instance.pause += OnUnpauseInput;
+        InputManager.Instance.startGame += OnUnpauseInput;
     }
 
     public override void Periodic()
@@ -20,9 +18,19 @@ public class PausedState : State
         
     }
 
+    void OnUnpauseInput() { End(); }
+
+    public override bool EndCondition()
+    {
+        return false;
+    }
     public override void End()
     {
+        InputManager.Instance.pause += OnUnpauseInput;
+        InputManager.Instance.startGame += OnUnpauseInput;
+
         Time.timeScale = 1;
         pauseUI.SetActive(false);
     }
+
 }

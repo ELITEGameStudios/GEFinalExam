@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class EffectFactory : IFactory<GameObject>
 {
-    public GameObject CreateObject()
+    public override GameObject CreateObject()
     {
         throw new System.NotImplementedException();
     }
