@@ -5,7 +5,7 @@ public abstract class State
     public bool active;
     public State targetState;
     
-    public State(State target)
+    public State(State target = null)
     {
         this.targetState = target;
     }
@@ -20,7 +20,7 @@ public abstract class State
         active = true;
         Begin();
     }
-     
+
     public abstract void Begin(); 
     public abstract void Periodic(); 
     public abstract bool EndCondition(); 
