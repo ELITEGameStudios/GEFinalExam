@@ -1,7 +1,17 @@
 using UnityEngine;
 
-public class Singleton<T> : MonoBehaviour
+public class Singleton : MonoBehaviour
 {
-    public static T Instance {get; private set;}
-    
+    public static Singleton Instance {get; private set;}
+
+    void Awake()
+    {
+        Initialize();
+    }
+
+    protected virtual void Initialize()
+    {
+        if(Instance == null) Instance = this;
+        else if (Instance != this) Destroy(this);
+    }     
 }
