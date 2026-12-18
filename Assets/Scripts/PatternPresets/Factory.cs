@@ -1,4 +1,4 @@
-public interface IFactory
+public interface IFactory<T>
 {
-    public abstract void ICreateObject(); 
+    public abstract T CreateObject(); 
 }
